@@ -1,19 +1,19 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
+
+function readHistory() {
+  if (typeof window === "undefined") return [];
+  try {
+    return JSON.parse(localStorage.getItem("posted_jobs") || "[]");
+  } catch {
+    return [];
+  }
+}
 
 export default function HistoryPanel() {
-  const [history, setHistory] = useState([]);
-  const [copied, setCopied]   = useState(null);
-
-  useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem("posted_jobs") || "[]");
-      setHistory(saved);
-    } catch {
-      setHistory([]);
-    }
-  }, []);
+  const [history, setHistory] = useState(readHistory);
+  const [copied, setCopied] = useState(null);
 
   const copy = async (post, id) => {
     await navigator.clipboard.writeText(post);
@@ -38,7 +38,7 @@ export default function HistoryPanel() {
         <div className="text-6xl mb-4">📋</div>
         <p className="text-lg font-medium text-gray-400">No posts saved yet</p>
         <p className="text-sm text-gray-600 mt-1">
-          Click "📤 Mark Posted" on any job card to save it here
+          Click &ldquo;📤 Mark Posted&rdquo; on any job card to save it here
         </p>
       </div>
     );
@@ -48,9 +48,11 @@ export default function HistoryPanel() {
     <div>
       <div className="flex items-center justify-between mb-4">
         <h2 className="font-semibold text-white">
-          📋 Posted History <span className="text-gray-500 font-normal text-sm">({history.length} jobs)</span>
+          📋 Posted History{" "}
+          <span className="text-gray-500 font-normal text-sm">({history.length} jobs)</span>
         </h2>
         <button
+          type="button"
           onClick={clearAll}
           className="text-xs text-red-400 hover:text-red-300 border border-red-800/50 px-2.5 py-1 rounded-lg transition-colors"
         >
@@ -71,12 +73,14 @@ export default function HistoryPanel() {
               </div>
               <div className="flex gap-2 shrink-0">
                 <button
+                  type="button"
                   onClick={() => copy(entry.post, entry.id)}
                   className="text-xs bg-blue-600 hover:bg-blue-500 text-white px-2.5 py-1 rounded-lg transition-colors"
                 >
                   {copied === entry.id ? "✅ Copied!" : "📋 Copy"}
                 </button>
                 <button
+                  type="button"
                   onClick={() => remove(entry.id)}
                   className="text-xs text-gray-500 hover:text-red-400 border border-gray-700 px-2 py-1 rounded-lg transition-colors"
                 >
