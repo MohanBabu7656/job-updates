@@ -103,8 +103,14 @@ export default function JobCard({ job, defaultExpanded = false }) {
                 {cfg.label}
               </span>
               {job.source && (
-                <span className="text-[11px] bg-gray-800 text-gray-300 px-2 py-0.5 rounded-full">
-                  {job.source}
+                <span
+                  className={`text-[11px] px-2 py-0.5 rounded-full border ${
+                    job.trustTier === "official"
+                      ? "bg-indigo-950/70 text-indigo-300 border-indigo-800/60"
+                      : "bg-gray-800 text-gray-300 border-gray-700"
+                  }`}
+                >
+                  {job.trustTier === "official" ? `🏛 ${job.source}` : job.source}
                 </span>
               )}
               {job.created && (

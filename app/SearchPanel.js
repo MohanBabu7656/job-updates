@@ -4,12 +4,12 @@ import { useState } from "react";
 
 const TRACK_PRESETS = {
   fresher: [
-    { label: "Off-Campus 2025/26", keywords: "off campus drive 2025 2026 software" },
-    { label: "Java Fresher", keywords: "java fresher developer" },
-    { label: "Python Fresher", keywords: "python fresher developer" },
-    { label: "Trainee / GET", keywords: "graduate engineer trainee software" },
-    { label: "QA / Testing", keywords: "qa tester fresher automation" },
-    { label: "Full Stack", keywords: "fullstack fresher react node" },
+    { label: "Software / SDE-1", keywords: "software engineer graduate trainee associate" },
+    { label: "Java Fresher", keywords: "java developer fresher trainee" },
+    { label: "Python Fresher", keywords: "python developer fresher trainee" },
+    { label: "QA / Testing", keywords: "qa engineer tester automation" },
+    { label: "Full Stack", keywords: "fullstack react node javascript" },
+    { label: "Internship / PPO", keywords: "software intern internship" },
   ],
   experienced: [
     { label: "Java Spring Boot", keywords: "java spring boot microservices" },
@@ -28,7 +28,7 @@ const TRACK_PRESETS = {
 };
 
 const TRACK_DEFAULTS = {
-  fresher: "software engineer fresher graduate",
+  fresher: "software engineer graduate trainee associate",
   experienced: "python java fullstack developer",
   walkin: "software developer IT",
 };
