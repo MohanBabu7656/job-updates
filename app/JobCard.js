@@ -113,6 +113,11 @@ export default function JobCard({ job, defaultExpanded = false }) {
                   {job.trustTier === "official" ? `🏛 ${job.source}` : job.source}
                 </span>
               )}
+              {job.companyType && (
+                <span className="text-[11px] bg-purple-950/50 text-purple-300 border border-purple-900/50 px-2 py-0.5 rounded-full">
+                  {job.companyType}
+                </span>
+              )}
               {job.created && (
                 <span className="text-xs text-gray-500">{timeAgo(job.created)}</span>
               )}
