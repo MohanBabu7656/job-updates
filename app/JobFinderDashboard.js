@@ -27,7 +27,7 @@ export default function JobFinderDashboard() {
     fetch("/api/health")
       .then((r) => r.json())
       .then((d) => setHealth(d.sources || null))
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const handleSearch = async (filters) => {
@@ -137,11 +137,10 @@ export default function JobFinderDashboard() {
                 key={t.id}
                 type="button"
                 onClick={() => setActiveTab(t.id)}
-                className={`text-xs px-3 py-1.5 rounded-lg transition-colors font-medium whitespace-nowrap ${
-                  activeTab === t.id
-                    ? "bg-blue-600 text-white"
-                    : "text-gray-400 hover:text-white"
-                }`}
+                className={`text-xs px-3 py-1.5 rounded-lg transition-colors font-medium whitespace-nowrap ${activeTab === t.id
+                  ? "bg-blue-600 text-white"
+                  : "text-gray-400 hover:text-white"
+                  }`}
               >
                 {t.label}
               </button>

@@ -69,11 +69,10 @@ export default function SearchPanel({ track, onSearch, loading }) {
               key={p.label}
               type="button"
               onClick={() => set("keywords", p.keywords)}
-              className={`text-xs px-2.5 py-1 rounded-full border transition-colors ${
-                filters.keywords === p.keywords
-                  ? "bg-blue-600 border-blue-500 text-white"
-                  : "border-gray-700 text-gray-400 hover:border-gray-500 hover:text-white"
-              }`}
+              className={`text-xs px-2.5 py-1 rounded-full border transition-colors ${filters.keywords === p.keywords
+                ? "bg-blue-600 border-blue-500 text-white"
+                : "border-gray-700 text-gray-400 hover:border-gray-500 hover:text-white"
+                }`}
             >
               {p.label}
             </button>

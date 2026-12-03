@@ -49,8 +49,8 @@ export default function JobCard({ job, defaultExpanded = false }) {
     job.track === "walkin"
       ? "walkin"
       : job.track === "fresher"
-      ? "mass_hiring"
-      : "corporate";
+        ? "mass_hiring"
+        : "corporate";
 
   const [style, setStyle] = useState(defaultStyle);
   const [editedPost, setEditedPost] = useState(null);
@@ -84,15 +84,14 @@ export default function JobCard({ job, defaultExpanded = false }) {
 
   return (
     <div
-      className={`bg-gray-900 border rounded-xl overflow-hidden transition-all ${
-        job.status === "active"
-          ? "border-gray-700 hover:border-gray-600 shadow-sm"
-          : job.status === "check_browser"
+      className={`bg-gray-900 border rounded-xl overflow-hidden transition-all ${job.status === "active"
+        ? "border-gray-700 hover:border-gray-600 shadow-sm"
+        : job.status === "check_browser"
           ? "border-amber-900/60 hover:border-amber-700/70"
           : job.status === "dead"
-          ? "border-gray-800/40 opacity-60"
-          : "border-gray-800"
-      } ${posted ? "ring-1 ring-green-600/60" : ""}`}
+            ? "border-gray-800/40 opacity-60"
+            : "border-gray-800"
+        } ${posted ? "ring-1 ring-green-600/60" : ""}`}
     >
       {/* Card Header */}
       <div className="p-4">
@@ -146,13 +145,12 @@ export default function JobCard({ job, defaultExpanded = false }) {
             {job.checks.map((c, idx) => (
               <span
                 key={idx}
-                className={`text-[11px] px-2 py-0.5 rounded border ${
-                  c.ok === true
-                    ? "bg-green-950/40 text-green-400 border-green-900/50"
-                    : c.ok === false
+                className={`text-[11px] px-2 py-0.5 rounded border ${c.ok === true
+                  ? "bg-green-950/40 text-green-400 border-green-900/50"
+                  : c.ok === false
                     ? "bg-red-950/40 text-red-400 border-red-900/50"
                     : "bg-amber-950/40 text-amber-300 border-amber-900/50"
-                }`}
+                  }`}
               >
                 {c.ok === true ? "✓" : c.ok === false ? "✕" : "?"} {c.label}
               </span>
@@ -240,11 +238,10 @@ export default function JobCard({ job, defaultExpanded = false }) {
                     setStyle(s.id);
                     setEditedPost(null);
                   }}
-                  className={`text-[11px] px-2 py-1 rounded-md transition-colors ${
-                    style === s.id
-                      ? "bg-blue-600 text-white"
-                      : "text-gray-400 hover:text-white"
-                  }`}
+                  className={`text-[11px] px-2 py-1 rounded-md transition-colors ${style === s.id
+                    ? "bg-blue-600 text-white"
+                    : "text-gray-400 hover:text-white"
+                    }`}
                 >
                   {s.label}
                 </button>
