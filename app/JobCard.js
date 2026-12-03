@@ -116,6 +116,16 @@ export default function JobCard({ job, defaultExpanded = false }) {
               {job.created && (
                 <span className="text-xs text-gray-500">{timeAgo(job.created)}</span>
               )}
+              {job.postedDate && (
+                <span className="text-[11px] text-gray-400 bg-gray-800/80 px-2 py-0.5 rounded">
+                  📅 Posted: {job.postedDate}
+                </span>
+              )}
+              {job.expiryDate && (
+                <span className="text-[11px] text-amber-300 bg-amber-950/60 border border-amber-900/50 px-2 py-0.5 rounded">
+                  ⏳ Expires: {job.expiryDate}
+                </span>
+              )}
               {posted && (
                 <span className="text-xs text-green-400 bg-green-950/70 px-2 py-0.5 rounded-full">
                   📤 Saved to History
